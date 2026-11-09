@@ -3,12 +3,14 @@
 Utilisation :
     python main.py <fichier_QGIS.xlsx> <modele_operations.xlsx>
 
-Résultat : dans le dossier « sorties/ », la fiche Opérations remplie,
-les étiquettes en PDF et le rapport d'alertes. Chaque lancement remplace
-le résultat précédent. Les fichiers d'origine ne sont jamais modifiés.
+Résultat : un nouveau dossier daté dans « sorties/ » à chaque lancement,
+contenant la fiche Opérations remplie, les étiquettes en PDF et le rapport
+d'alertes. Rien n'est jamais écrasé, et les fichiers d'origine ne sont
+jamais modifiés.
 """
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from outil.lecture_qgis import lire_qgis
@@ -57,9 +59,10 @@ def traiter(chemin_qgis, chemin_modele):
             "y": p["y"] if p["y"] is not None else "?",
         })
 
-    # Dossier de sortie fixe : chaque lancement remplace le résultat précédent.
-    sortie = DOSSIER / "sorties"
-    sortie.mkdir(exist_ok=True)
+    # Dossier de sortie daté : jamais d'écrasement d'un résultat précédent
+    # (une fiche retouchée à la main, ou un fichier ouvert dans Excel).
+    sortie = DOSSIER / "sorties" / datetime.now().strftime("%Y-%m-%d_%Hh%Mm%Ss")
+    sortie.mkdir(parents=True)
 
     remplir_fiche(chemin_modele, sortie / "fiche_operations.xlsx", points, config)
     # Les alertes « texte tronqué » sont ajoutées avant d'écrire le rapport.
