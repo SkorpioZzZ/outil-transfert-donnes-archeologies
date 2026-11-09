@@ -11,6 +11,17 @@ pip install -r requirements.txt
 
 ## Utilisation
 
+### Avec l'interface (double-clic)
+
+Double-cliquer sur `interface.pyw`, choisir le fichier QGIS puis le modèle Opérations, cliquer sur « Lancer ». La fenêtre affiche le nombre de lignes et d'alertes ; le bouton « Ouvrir le dossier des résultats » ouvre le dossier daté. En cas de problème (fichiers inversés, fichier ouvert dans Excel…), un message en français s'affiche dans la fenêtre.
+
+À vérifier sur le PC Windows de Michel (non confirmé qu'il soit sous Windows) :
+1. Python installé depuis python.org, avec « tcl/tk and IDLE » et « py launcher » cochés (cochés par défaut) : ils fournissent tkinter et l'ouverture des `.pyw` par double-clic.
+2. Bibliothèques installées une fois avec le Python du système (pas un `.venv`, car le double-clic utilise ce Python-là) : `py -m pip install -r requirements.txt`.
+3. Le double-clic sur `interface.pyw` ouvre bien la fenêtre, sans console noire.
+
+### En ligne de commande
+
 ```
 python main.py <fichier_QGIS.xlsx> <modele_operations.xlsx>
 ```
@@ -34,7 +45,8 @@ Les fichiers d'origine ne sont jamais modifiés.
 | Fichier | Rôle |
 |---|---|
 | `config.json` | Paramètres de l'opération, codes INSEE, classes du thésaurus |
-| `main.py` | Enchaîne les étapes |
+| `main.py` | Enchaîne les étapes (`traiter()`), lancement en ligne de commande |
+| `interface.pyw` | Fenêtre de choix des fichiers ; appelle `traiter()`, traduit les erreurs en français |
 | `outil/lecture_qgis.py` | Lit le QGIS (dont l'identifiant d'objet), détermine INSEE et classes, produit les alertes |
 | `outil/conversion.py` | WGS84 → Lambert 93 (pyproj) |
 | `outil/fiche_operations.py` | Remplit A à S (dates Q et R en vraies dates Excel) |
