@@ -19,6 +19,18 @@ def en_date(texte):
     return datetime.strptime(texte, "%d/%m/%Y").date()
 
 
+def verifier_modele(chemin_modele):
+    """Refuse un fichier qui n'est pas le modèle Opérations (par exemple le
+    QGIS choisi par erreur), au lieu de produire une fiche fausse sans rien
+    dire. On regarde seulement la cellule A1, première colonne du modèle."""
+    classeur = load_workbook(chemin_modele, read_only=True)
+    a1 = classeur.worksheets[0]["A1"].value
+    classeur.close()
+    if str(a1 or "").strip() != "code_OA_NAT":
+        raise ValueError("Ce fichier n'est pas le modèle Opérations "
+                         "(A1 devrait être code_OA_NAT).")
+
+
 def en_texte(valeur):
     """Excel stocke souvent les nombres en décimal : 52 est lu 52.0.
     Un nombre entier s'écrit donc sans « .0 » ; un texte est gardé tel quel."""

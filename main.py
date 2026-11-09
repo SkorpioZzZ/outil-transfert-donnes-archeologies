@@ -15,7 +15,7 @@ from pathlib import Path
 
 from outil.lecture_qgis import lire_qgis
 from outil.conversion import vers_lambert93
-from outil.fiche_operations import remplir_fiche
+from outil.fiche_operations import remplir_fiche, verifier_modele
 from outil.etiquettes import generer_etiquettes
 from outil.rapport import ecrire_rapport
 
@@ -30,6 +30,9 @@ def traiter(chemin_qgis, chemin_modele):
     Utilisée par la ligne de commande (main) et par l'interface."""
     config = json.loads((DOSSIER / "config.json").read_text(encoding="utf-8"))
     op = config["operation"]
+
+    # Contrôle du modèle avant tout : en cas d'erreur, aucun dossier n'est créé.
+    verifier_modele(chemin_modele)
 
     points, alertes = lire_qgis(chemin_qgis, config)
 
