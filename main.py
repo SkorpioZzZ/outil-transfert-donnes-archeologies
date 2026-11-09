@@ -40,6 +40,7 @@ def main(chemin_qgis, chemin_modele):
         else:
             p["x"] = p["y"] = None
         etiquettes.append({
+            "ref": f"Ligne {p['numero_ligne']}",
             "insee": p["insee"] or "?",
             "commune": p["commune"],
             "lieu_dit": p["lieu_dit"],
@@ -58,7 +59,8 @@ def main(chemin_qgis, chemin_modele):
     sortie.mkdir(parents=True)
 
     remplir_fiche(chemin_modele, sortie / "fiche_operations.xlsx", points, config)
-    generer_etiquettes(str(sortie / "etiquettes.pdf"), etiquettes)
+    # Les alertes « texte tronqué » sont ajoutées avant d'écrire le rapport.
+    alertes += generer_etiquettes(str(sortie / "etiquettes.pdf"), etiquettes)
     ecrire_rapport(sortie / "rapport_alertes.txt", alertes, len(points))
 
     print(f"{len(points)} lignes traitées, {len(alertes)} alertes.")
