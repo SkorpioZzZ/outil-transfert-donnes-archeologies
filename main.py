@@ -3,13 +3,12 @@
 Utilisation :
     python main.py <fichier_QGIS.xlsx> <modele_operations.xlsx>
 
-Résultat : un nouveau dossier daté dans « sorties/ », contenant la fiche
-Opérations remplie, les étiquettes en PDF et le rapport d'alertes.
-Les fichiers d'origine ne sont jamais modifiés.
+Résultat : dans le dossier « sorties/ », la fiche Opérations remplie,
+les étiquettes en PDF et le rapport d'alertes. Chaque lancement remplace
+le résultat précédent. Les fichiers d'origine ne sont jamais modifiés.
 """
 import json
 import sys
-from datetime import datetime
 from pathlib import Path
 
 from outil.lecture_qgis import lire_qgis
@@ -21,7 +20,12 @@ from outil.rapport import ecrire_rapport
 DOSSIER = Path(__file__).parent
 
 
-def main(chemin_qgis, chemin_modele):
+def traiter(chemin_qgis, chemin_modele):
+    """Fait tout le traitement, sans rien afficher.
+    Renvoie (resultat, alertes) : resultat donne le nombre de lignes,
+    le nombre d'étiquettes et le dossier de sortie ; alertes est la liste
+    des couples (où, message) écrits dans le rapport.
+    Utilisée par la ligne de commande (main) et par l'interface."""
     config = json.loads((DOSSIER / "config.json").read_text(encoding="utf-8"))
     op = config["operation"]
 
@@ -53,17 +57,24 @@ def main(chemin_qgis, chemin_modele):
             "y": p["y"] if p["y"] is not None else "?",
         })
 
-    # Dossier de sortie daté : jamais d'écrasement d'un résultat précédent.
-    sortie = DOSSIER / "sorties" / datetime.now().strftime("%Y-%m-%d_%Hh%Mm%Ss")
-    sortie.mkdir(parents=True)
+    # Dossier de sortie fixe : chaque lancement remplace le résultat précédent.
+    sortie = DOSSIER / "sorties"
+    sortie.mkdir(exist_ok=True)
 
     remplir_fiche(chemin_modele, sortie / "fiche_operations.xlsx", points, config)
     # Les alertes « texte tronqué » sont ajoutées avant d'écrire le rapport.
     alertes += generer_etiquettes(str(sortie / "etiquettes.pdf"), etiquettes)
     ecrire_rapport(sortie / "rapport_alertes.txt", alertes, len(points))
 
-    print(f"{len(points)} lignes traitées, {len(alertes)} alertes.")
-    print(f"Résultats dans : {sortie}")
+    resultat = {"lignes": len(points), "etiquettes": len(etiquettes), "dossier": sortie}
+    return resultat, alertes
+
+
+def main(chemin_qgis, chemin_modele):
+    """Lancement en ligne de commande : mêmes messages qu'avant."""
+    resultat, alertes = traiter(chemin_qgis, chemin_modele)
+    print(f"{resultat['lignes']} lignes traitées, {len(alertes)} alertes.")
+    print(f"Résultats dans : {resultat['dossier']}")
 
 
 if __name__ == "__main__":

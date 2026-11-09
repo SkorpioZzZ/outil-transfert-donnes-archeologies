@@ -22,7 +22,7 @@ python donnees_test/creer_donnees_test.py
 python main.py donnees_test/qgis_test.xlsx donnees_test/modele_operations_test.xlsx
 ```
 
-Chaque lancement crée un dossier daté dans `sorties/` avec :
+Les résultats sont écrits dans `sorties/` ; chaque lancement remplace le résultat précédent :
 - `fiche_operations.xlsx` : copie du modèle, colonnes A à S remplies ;
 - `etiquettes.pdf` : étiquettes de 60 × 40 mm, 21 par A4 (3 × 7), traits de découpe en pointillés ;
 - `rapport_alertes.txt` : tout ce qui demande une vérification humaine.
