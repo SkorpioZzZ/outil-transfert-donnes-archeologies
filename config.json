@@ -1,0 +1,61 @@
+{
+  "_note": "Paramètres de l'opération. Les valeurs marquées A_CONFIRMER sont provisoires.",
+
+  "operation": {
+    "code_operation": "A_CONFIRMER",
+    "numero_arrete": "A_CONFIRMER",
+    "region": "Bretagne",
+    "departement": "Finistère",
+    "nom_operation": "prospection inventaire diachronique et systématique en basse vallée de l'Elorn",
+    "type_operation": "Prospection diachronique",
+    "nom_responsable": "MERCERON",
+    "prenom_responsable": "Laure",
+    "organisme": "CFRA",
+    "annee": 2027,
+    "date_debut_terrain": "01/01/2027",
+    "date_fin_terrain": "31/12/2027"
+  },
+
+  "numerotation": {
+    "_note": "Numéro d'objet = code_operation + '-' + numéro de ligne sur 5 chiffres (ex. 12345-00123).",
+    "chiffres_numero_ligne": 5
+  },
+
+  "coordonnees": {
+    "_note": "0 = arrondi au mètre, 2 = au centimètre. Règle non confirmée par le client.",
+    "decimales": 0
+  },
+
+  "communes_insee": {
+    "_note": "Codes INSEE à vérifier sur les données officielles avant livraison.",
+    "bodilis": "29011",
+    "la roche maurice": "29237"
+  },
+
+  "classes_thesaurus": {
+    "_note": "Colonne du QGIS -> classe du thésaurus. null = classe inconnue, l'outil met une alerte.",
+    "silex": "lithique",
+    "quartzite": "lithique",
+    "microquartzite/calcédoine": "lithique",
+    "grès armoricain": "lithique",
+    "grès lustré": "lithique",
+    "ultramylonite": "lithique",
+    "cataclasite de mikaël": "lithique",
+    "meulière": "lithique",
+    "dolérite": "lithique",
+    "fibrolite": "lithique",
+    "quartz": "lithique",
+    "jaspe": "lithique",
+    "phtanite": "lithique",
+    "roche indéterminée": null,
+    "scorie": null,
+    "céramique": "céramique",
+    "métal/verre": null
+  },
+
+  "fiche_operations": {
+    "_note": "Ligne des en-têtes et première ligne de données dans le modèle.",
+    "ligne_entete": 1,
+    "premiere_ligne_donnees": 2
+  }
+}
