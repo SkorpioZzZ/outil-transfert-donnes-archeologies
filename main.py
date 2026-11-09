@@ -48,7 +48,7 @@ def main(chemin_qgis, chemin_modele):
             "arrete": op["numero_arrete"],
             "annee": op["annee"],
             "responsable": op["nom_responsable"],
-            "classes": p["classes"] or "?",
+            "classes": p["classes"],  # vide si aucune classe connue (alerte dans le rapport)
             "numero_objet": numero_objet(op["code_operation"], p["numero_ligne"], chiffres),
             "x": p["x"] if p["x"] is not None else "?",
             "y": p["y"] if p["y"] is not None else "?",
