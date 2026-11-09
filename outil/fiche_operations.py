@@ -4,7 +4,19 @@ Le modèle n'est jamais modifié : on l'ouvre, on écrit les valeurs,
 et on enregistre sous un nouveau nom. Les autres colonnes (T et
 au-delà) ne sont pas touchées.
 """
+from datetime import datetime
+
 from openpyxl import load_workbook
+
+# Colonnes Q et R : dates de terrain, au même format que dans le modèle.
+COLONNES_DATES = (17, 18)
+FORMAT_DATE = "DD/MM/YYYY"
+
+
+def en_date(texte):
+    """« 01/01/2027 » (config.json) -> vraie date, pour qu'Excel puisse
+    la trier et la calculer comme les dates du modèle."""
+    return datetime.strptime(texte, "%d/%m/%Y").date()
 
 
 def ligne_operations(point, op):
@@ -27,8 +39,8 @@ def ligne_operations(point, op):
         op["organisme"],              # N organisme/operateur
         op["numero_arrete"],          # O arrêté
         op["annee"],                  # P annee d'operation
-        op["date_debut_terrain"],     # Q date_debut_terrain
-        op["date_fin_terrain"],       # R date_fin_terrain
+        en_date(op["date_debut_terrain"]),  # Q date_debut_terrain
+        en_date(op["date_fin_terrain"]),    # R date_fin_terrain
         point["proprietaires"],       # S proprietaires
     ]
 
@@ -46,6 +58,9 @@ def remplir_fiche(chemin_modele, chemin_sortie, points, config):
 
     for i, point in enumerate(points):
         for col, valeur in enumerate(ligne_operations(point, config["operation"]), start=1):
-            feuille.cell(row=debut + i, column=col, value=valeur)
+            cellule = feuille.cell(row=debut + i, column=col, value=valeur)
+            if col in COLONNES_DATES:
+                # Sans ce format, openpyxl afficherait « 2027-01-01 ».
+                cellule.number_format = FORMAT_DATE
 
     classeur.save(chemin_sortie)
