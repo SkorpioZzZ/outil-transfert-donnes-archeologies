@@ -15,7 +15,7 @@ pip install -r requirements.txt
 python main.py <fichier_QGIS.xlsx> <modele_operations.xlsx>
 ```
 
-Test avec les fichiers fournis :
+Test avec les données de test (inventées, aucune donnée réelle) :
 
 ```
 python donnees_test/creer_donnees_test.py
@@ -24,7 +24,7 @@ python main.py donnees_test/qgis_test.xlsx donnees_test/modele_operations_test.x
 
 Chaque lancement crée un dossier daté dans `sorties/` avec :
 - `fiche_operations.xlsx` : copie du modèle, colonnes A à S remplies ;
-- `etiquettes.pdf` : 16 étiquettes par A4, traits de découpe en pointillés ;
+- `etiquettes.pdf` : étiquettes de 60 × 40 mm, 21 par A4 (3 × 7), traits de découpe en pointillés ;
 - `rapport_alertes.txt` : tout ce qui demande une vérification humaine.
 
 Les fichiers d'origine ne sont jamais modifiés.
@@ -35,19 +35,24 @@ Les fichiers d'origine ne sont jamais modifiés.
 |---|---|
 | `config.json` | Paramètres de l'opération, codes INSEE, classes du thésaurus |
 | `main.py` | Enchaîne les étapes |
-| `outil/lecture_qgis.py` | Lit le QGIS, détermine INSEE et classes, produit les alertes |
+| `outil/lecture_qgis.py` | Lit le QGIS (dont l'identifiant d'objet), détermine INSEE et classes, produit les alertes |
 | `outil/conversion.py` | WGS84 → Lambert 93 (pyproj) |
-| `outil/fiche_operations.py` | Remplit A à S, calcule le numéro d'objet |
-| `outil/etiquettes.py` | Dessine les étiquettes en PDF |
+| `outil/fiche_operations.py` | Remplit A à S (dates Q et R en vraies dates Excel) |
+| `outil/etiquettes.py` | Dessine les étiquettes en PDF, signale les textes tronqués |
 | `outil/rapport.py` | Écrit le rapport d'alertes |
+
+## Règles décidées par le client
+
+- Étiquettes : 60 × 40 mm au maximum, autant que possible par A4 (21). Un texte trop long est tronqué et signalé dans le rapport.
+- Numéro d'objet : lu dans la colonne `identifiant_objet` du QGIS, remplie par Laure (ex. 123456-00001). Case vide ou identifiant en double → alerte.
+- Matériau sans classe dans le thésaurus (`null` dans `config.json`) : classe laissée vide sur l'étiquette, alerte dans le rapport.
+- Dates de terrain (Q et R) : vraies dates Excel.
 
 ## Hypothèses à confirmer
 
 - Code d'opération et arrêté : à saisir dans `config.json`.
-- Numéro de ligne = rang de la ligne dans le QGIS (1re ligne de données = 1).
 - Adresse et propriétaires : lus dans des colonnes « adresse » et « proprietaires » du QGIS si elles existent.
 - Parcelle(s) : « section parcelle » (ex. « ZD-1 52 »).
 - Coordonnées arrondies au mètre.
 - Codes INSEE de Bodilis et La Roche-Maurice : à vérifier.
-- Roche indéterminée, scorie, métal/verre : classe inconnue → alerte.
 - La conversion Lambert 93 doit être comparée au convertisseur de l'IGN sur quelques points.
