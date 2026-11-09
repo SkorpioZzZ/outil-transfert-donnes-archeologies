@@ -16,11 +16,6 @@
     "date_fin_terrain": "31/12/2027"
   },
 
-  "numerotation": {
-    "_note": "Numéro d'objet = code_operation + '-' + numéro de ligne sur 5 chiffres (ex. 12345-00123).",
-    "chiffres_numero_ligne": 5
-  },
-
   "coordonnees": {
     "_note": "0 = arrondi au mètre, 2 = au centimètre. Règle non confirmée par le client.",
     "decimales": 0

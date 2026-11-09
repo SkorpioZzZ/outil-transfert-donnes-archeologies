@@ -78,6 +78,13 @@ def lire_qgis(chemin, config):
         lat = nombre(cellule(ligne, "lat dd,ddddd°"))
         lon = nombre(cellule(ligne, "long dd,ddddd°"))
 
+        # Numéro d'objet : saisi par Laure dans le QGIS (ex. 123456-00001),
+        # il n'est plus calculé par l'outil.
+        identifiant = cellule(ligne, "identifiant_objet")
+        identifiant = str(identifiant).strip() if identifiant is not None else ""
+        if not identifiant:
+            alertes.append((ref, "« identifiant_objet » vide : numéro d'objet laissé vide."))
+
         # Coordonnées : présentes et plausibles pour la Bretagne.
         if lat is None or lon is None:
             alertes.append((ref, "Coordonnées manquantes ou illisibles."))
@@ -109,6 +116,7 @@ def lire_qgis(chemin, config):
 
         points.append({
             "numero_ligne": numero,
+            "identifiant": identifiant,
             "commune": commune,
             "insee": insee,
             "lieu_dit": lieu_dit,
@@ -129,5 +137,15 @@ def lire_qgis(chemin, config):
             alertes.append((f"Ligne {p['numero_ligne']}",
                             f"Mêmes coordonnées que la ligne {vus[cle]}."))
         vus.setdefault(cle, p["numero_ligne"])
+
+    # Deux lignes avec le même identifiant donneraient deux étiquettes
+    # portant le même numéro d'objet.
+    vus = {}
+    for p in points:
+        if p["identifiant"] and p["identifiant"] in vus:
+            alertes.append((f"Ligne {p['numero_ligne']}",
+                            f"Même identifiant_objet ({p['identifiant']}) "
+                            f"que la ligne {vus[p['identifiant']]}."))
+        vus.setdefault(p["identifiant"], p["numero_ligne"])
 
     return points, alertes

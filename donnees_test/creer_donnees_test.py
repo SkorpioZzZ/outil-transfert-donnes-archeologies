@@ -4,7 +4,8 @@
   coordonnées fictifs, aucune donnée réelle). Seules les communes sont
   réelles, pour que la table INSEE les reconnaisse. Certaines lignes
   servent à vérifier les alertes (lieu-dit qui ressemble à une adresse,
-  roche indéterminée, métal/verre rempli, coordonnées manquantes).
+  roche indéterminée, métal/verre rempli, coordonnées manquantes,
+  identifiant_objet en double ou vide).
 - modele_operations_test.xlsx : imitation du modèle Opérations
   (en-têtes A à S en rouge + quelques colonnes suivantes).
 """
@@ -39,6 +40,10 @@ LIGNES = [
     ("Bodilis", "Test", "AA-1", 1, {"métal/verre": 1}, None, None),
 ]
 
+# identifiant_objet de chaque ligne (inventés). La ligne 9 reprend celui
+# de la ligne 8 (alerte doublon), la ligne 10 n'en a pas (alerte vide).
+IDENTIFIANTS = [f"123456-{n:05d}" for n in range(1, 9)] + ["123456-00008", None]
+
 ENTETES_OPERATIONS = ["code_OA_NAT", "region", "departement", "numero_INSEE_commune",
     "commune", "adresse_OA", "parcelle(s)", "X", "Y", "nom de l'operation",
     "type d'operation", "nom_responsable", "prenom_responsable", "organisme/operateur",
@@ -51,8 +56,9 @@ def creer():
     wb = Workbook()
     ws = wb.active
     ws.append(ENTETES_QGIS)
-    for commune, lieu, section, parcelle, materiaux, lat, lon in LIGNES:
+    for identifiant, (commune, lieu, section, parcelle, materiaux, lat, lon) in zip(IDENTIFIANTS, LIGNES):
         ligne = [None] * len(ENTETES_QGIS)
+        ligne[0] = identifiant
         ligne[1:5] = [commune, lieu, section, parcelle]
         for nom, qte in materiaux.items():
             ligne[ENTETES_QGIS.index(nom)] = qte

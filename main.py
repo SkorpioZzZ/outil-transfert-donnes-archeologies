@@ -14,7 +14,7 @@ from pathlib import Path
 
 from outil.lecture_qgis import lire_qgis
 from outil.conversion import vers_lambert93
-from outil.fiche_operations import remplir_fiche, numero_objet
+from outil.fiche_operations import remplir_fiche
 from outil.etiquettes import generer_etiquettes
 from outil.rapport import ecrire_rapport
 
@@ -32,7 +32,6 @@ def main(chemin_qgis, chemin_modele):
             alertes.insert(0, ("Général", f"« {cle} » n'est pas renseigné dans config.json."))
 
     decimales = config["coordonnees"]["decimales"]
-    chiffres = config["numerotation"]["chiffres_numero_ligne"]
     etiquettes = []
     for p in points:
         if p["lat"] is not None and p["lon"] is not None:
@@ -49,7 +48,7 @@ def main(chemin_qgis, chemin_modele):
             "annee": op["annee"],
             "responsable": op["nom_responsable"],
             "classes": p["classes"],  # vide si aucune classe connue (alerte dans le rapport)
-            "numero_objet": numero_objet(op["code_operation"], p["numero_ligne"], chiffres),
+            "numero_objet": p["identifiant"],  # lu dans le QGIS, vide si absent
             "x": p["x"] if p["x"] is not None else "?",
             "y": p["y"] if p["y"] is not None else "?",
         })

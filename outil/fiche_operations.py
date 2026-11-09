@@ -7,11 +7,6 @@ au-delà) ne sont pas touchées.
 from openpyxl import load_workbook
 
 
-def numero_objet(code_operation, numero_ligne, chiffres):
-    """Ex. : ('12345', 123, 5) -> '12345-00123'."""
-    return f"{code_operation}-{numero_ligne:0{chiffres}d}"
-
-
 def ligne_operations(point, op):
     """Construit les 19 valeurs des colonnes A à S, dans l'ordre."""
     parcelle = " ".join(str(v) for v in (point["section"], point["parcelle"]) if v)
