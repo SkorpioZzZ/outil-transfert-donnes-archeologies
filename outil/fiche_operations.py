@@ -19,9 +19,17 @@ def en_date(texte):
     return datetime.strptime(texte, "%d/%m/%Y").date()
 
 
+def en_texte(valeur):
+    """Excel stocke souvent les nombres en décimal : 52 est lu 52.0.
+    Un nombre entier s'écrit donc sans « .0 » ; un texte est gardé tel quel."""
+    if isinstance(valeur, float) and valeur.is_integer():
+        return str(int(valeur))
+    return str(valeur)
+
+
 def ligne_operations(point, op):
     """Construit les 19 valeurs des colonnes A à S, dans l'ordre."""
-    parcelle = " ".join(str(v) for v in (point["section"], point["parcelle"]) if v)
+    parcelle = " ".join(en_texte(v) for v in (point["section"], point["parcelle"]) if v)
     return [
         op["code_operation"],         # A code_OA_NAT
         op["region"],                 # B region
