@@ -38,7 +38,7 @@ def dessiner_etiquette(c, x0, y0, e):
         ("commune", "Helvetica-Bold", 8, f"{e['insee']}  {str(e['commune']).upper()}"),
         ("lieu-dit", "Helvetica", 7.5, f"Lieu-dit : {e['lieu_dit']}"),
         ("OA / arrêté", "Helvetica", 7.5, f"OA n° {e['code_operation']}   Arrêté n° {e['arrete']}"),
-        ("année / responsable", "Helvetica", 7.5, f"{e['annee']}   {e['responsable']}"),
+        ("année / responsable", "Helvetica", 7.5, f"prospections   {e['annee']}   {e['responsable']}"),
         ("classe", "Helvetica", 7.5, f"Thésaurus : {e['classes']}"),
         ("numéro d'objet", "Helvetica-Bold", 10, f"N° OBJET : {e['numero_objet']}"),
         ("coordonnées", "Helvetica", 7.5, f"Lambert 93 :  X {e['x']}   Y {e['y']}"),
