@@ -58,8 +58,8 @@ def traiter(chemin_qgis, chemin_modele):
             "responsable": op["nom_responsable"],
             "classes": p["classes"],  # vide si aucune classe connue (alerte dans le rapport)
             "numero_objet": p["identifiant"],  # lu dans le QGIS, vide si absent
-            "x": p["x"] if p["x"] is not None else "?",
-            "y": p["y"] if p["y"] is not None else "?",
+            "lat": p["lat"],  # WGS84 tel que lu dans le QGIS, sans conversion
+            "lon": p["lon"],
         })
 
     # Dossier de sortie daté : jamais d'écrasement d'un résultat précédent

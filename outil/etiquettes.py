@@ -30,6 +30,14 @@ def couper(texte, largeur_max, police, taille, c):
     return texte, tronque
 
 
+def format_wgs84(valeur, positif, negatif):
+    """48.12345 -> « N48,12345° » ; -4.12345 -> « W4,12345° » ; « ? » si absent."""
+    if valeur is None:
+        return "?"
+    lettre = positif if valeur >= 0 else negatif
+    return f"{lettre}{abs(valeur):.5f}".replace(".", ",") + "°"
+
+
 def dessiner_etiquette(c, x0, y0, e):
     """Dessine une étiquette et renvoie la liste des champs tronqués."""
     largeur_utile = LARGEUR - 2 * MARGE
@@ -41,7 +49,9 @@ def dessiner_etiquette(c, x0, y0, e):
         ("année / responsable", "Helvetica", 7.5, f"prospections   {e['annee']}   {e['responsable']}"),
         ("classe", "Helvetica", 7.5, f"Thésaurus : {e['classes']}"),
         ("numéro d'objet", "Helvetica-Bold", 10, f"N° OBJET : {e['numero_objet']}"),
-        ("coordonnées", "Helvetica", 7.5, f"Lambert 93 :  X {e['x']}   Y {e['y']}"),
+        # 7 pt : à 7,5 pt cette ligne dépasse la largeur utile (55,9 mm pour 54 mm).
+        ("coordonnées", "Helvetica", 7,
+         f"Coordonnées WGS84 : {format_wgs84(e['lat'], 'N', 'S')} {format_wgs84(e['lon'], 'E', 'W')}"),
     ]
     tronques = []
     y = y0 + HAUTEUR - MARGE - 8
