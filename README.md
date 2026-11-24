@@ -63,7 +63,8 @@ Les fichiers d'origine ne sont jamais modifiés.
 ## Hypothèses à confirmer
 
 - Code d'opération et arrêté : à saisir dans `config.json`.
-- Adresse et propriétaires : lus dans des colonnes « adresse » et « proprietaires » du QGIS si elles existent.
+- Adresse (colonne F) : « Basse vallée de l'Elorn » pour toute l'opération, réglée dans `config.json`.
+- Propriétaires : lus dans une colonne « proprietaires » du QGIS si elle existe.
 - Parcelle(s) : « section parcelle » (ex. « ZD-1 52 »).
 - Coordonnées arrondies au mètre.
 - Codes INSEE de Bodilis et La Roche-Maurice : à vérifier.

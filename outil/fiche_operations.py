@@ -48,7 +48,7 @@ def ligne_operations(point, op):
         op["departement"],            # C departement
         point["insee"],               # D numero_INSEE_commune
         point["commune"],             # E commune
-        point["adresse"],             # F adresse_OA
+        op["adresse_OA"],             # F adresse_OA
         parcelle,                     # G parcelle(s)
         point["x"],                   # H X (Lambert 93)
         point["y"],                   # I Y (Lambert 93)

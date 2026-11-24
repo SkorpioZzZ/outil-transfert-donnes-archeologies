@@ -58,8 +58,9 @@ def lire_qgis(chemin, config):
     if manquantes:
         raise ValueError(f"Colonnes introuvables dans le QGIS : {', '.join(manquantes)}")
 
-    # Adresse et propriétaires : on ne sait pas encore d'où ils viennent.
-    for nom in ["adresse", "proprietaires"]:
+    # Propriétaires : on ne sait pas encore d'où ils viennent.
+    # (L'adresse, elle, est commune à l'opération : config.json.)
+    for nom in ["proprietaires"]:
         if normaliser(nom) not in colonnes:
             alertes.append(("Général", f"Pas de colonne « {nom} » dans le QGIS : "
                                        f"elle restera vide dans la fiche Opérations."))
@@ -125,7 +126,6 @@ def lire_qgis(chemin, config):
             "lat": lat,
             "lon": lon,
             "classes": ";".join(classes_ligne),
-            "adresse": cellule(ligne, "adresse"),
             "proprietaires": cellule(ligne, "proprietaires"),
         })
 
